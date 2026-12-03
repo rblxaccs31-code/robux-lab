@@ -1,20 +1,19 @@
-ROBUX LAB — CLOUDFLARE EDITION
+ROBUX LAB — TWO-TRACK CLOUD EDITION
 
-A mobile-friendly Roblox Studio learning companion built with plain HTML, CSS and JavaScript.
+This is a mobile-friendly static web app for Cloudflare Pages Direct Upload.
 
-CONTENTS
-- index.html: app page
-- style.css: responsive dark red theme
-- app.js: tutorials, search, category filters and saved lessons
+TWO SEPARATE LEARNING TABS
+1. Roblox Studio — scripting, building, design and game systems lessons.
+2. Studio Mobi — mobile-first creation lessons for scene editing, building, logic, UI, optimization and sharing.
 
 DEPLOY
-1. Extract this ZIP on your phone or computer.
-2. In Cloudflare Pages, choose the option to upload static assets / Direct Upload.
-3. Upload the folder containing index.html, style.css and app.js (keep them together).
-4. Deploy. Do not upload the ZIP as a Worker script.
+1. Extract this ZIP on your phone.
+2. In Cloudflare Pages, choose Direct Upload / Upload assets.
+3. Upload the contents of the robux_lab_cloudflare folder (index.html, style.css, app.js, README.txt).
+4. Keep the three website files in the same folder.
 
 NOTES
-- Saved lessons are stored in this browser using localStorage.
-- Luau examples are educational and should be tested in a separate Roblox Studio place.
-- Some advanced lessons are patterns or starter examples; follow current Roblox Creator documentation before publishing.
-- This is a website/PWA-style learning companion, not Roblox Studio and not an APK.
+- This is a static website, not an APK.
+- Saved lessons use this browser's local storage.
+- Studio Mobi lesson steps are generic learning guidance. Exact menus, scripting languages and features depend on the Studio Mobi app/version. The Luau-style examples are illustrative and may not run in Studio Mobi.
+- ROBUX LAB is an independent learning companion and is not affiliated with Roblox Corporation or any Studio Mobi developer.

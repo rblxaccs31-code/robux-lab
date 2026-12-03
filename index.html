@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d"><meta name="description" content="ROBUX LAB — Roblox Studio scripting, building and design lessons.">
-  <title>ROBUX LAB — Roblox Studio Learning Hub</title><link rel="stylesheet" href="style.css">
+  <title>ROBUX LAB — Creator Learning Hub</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar"><div><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">ROBLOX STUDIO LEARNING HUB</div></div><span class="version">WEB V1.0</span></header>
-  <nav class="tabs"><button class="tab active" data-screen="explore">EXPLORE</button><button class="tab" data-screen="saved">SAVED <span id="saved-count">0</span></button></nav>
+  <header class="topbar"><div><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">TWO CREATOR STUDIOS · ONE LEARNING HUB</div></div><span class="version">WEB V1.0</span></header>
+  <nav class="platform-tabs" aria-label="Choose creator platform">
+    <button class="platform-tab active" data-platform="roblox">ROBLOX STUDIO</button>
+    <button class="platform-tab" data-platform="mobi">STUDIO MOBI</button>
+  </nav>
+  <nav class="tabs" aria-label="Lesson library"><button class="tab active" data-screen="explore">LESSONS</button><button class="tab" data-screen="saved">SAVED <span id="saved-count">0</span></button></nav>
   <main class="wrap" id="main-view">
-    <section class="hero"><div class="kicker">CREATE · SCRIPT · BUILD</div><h1>MAKE YOUR<br><span>ROBLOX</span> IDEAS REAL.</h1><p>Practical lessons, scripting examples and game-building tips — all in one place.</p><div class="stats"><div><b id="lesson-count">6</b><small>LESSONS</small></div><div><b>4</b><small>TOPICS</small></div><div><b id="hero-saved">0</b><small>SAVED</small></div></div></section>
-    <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search scripting, building, UI…"></label>
-    <div class="filters" id="filters"><button class="chip selected" data-category="All">All</button><button class="chip" data-category="Scripting">Scripting</button><button class="chip" data-category="Building">Building</button><button class="chip" data-category="Design">Design</button><button class="chip" data-category="Game Systems">Game Systems</button></div>
+    <section class="hero"><div class="kicker" id="hero-kicker">ROBLOX STUDIO TRACK</div><h1 id="hero-title">MAKE YOUR<br><span>ROBLOX</span> IDEAS REAL.</h1><p id="hero-description">Learn Roblox Studio scripting, building, UI design and game systems with guided lessons.</p><div class="stats"><div><b id="lesson-count">44</b><small>LESSONS</small></div><div><b id="topic-count">4</b><small>TOPICS</small></div><div><b id="hero-saved">0</b><small>SAVED</small></div></div></section>
+    <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search lessons, tools, scripting…"></label>
+    <div class="filters" id="filters"></div>
     <div class="section-heading" id="list-heading">LEARN SOMETHING NEW</div>
     <section id="lesson-list" class="lesson-list"></section>
     <p class="footnote">ROBUX LAB is an independent learning companion and is not affiliated with Roblox Corporation.</p>
