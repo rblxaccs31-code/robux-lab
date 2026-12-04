@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d"><meta name="description" content="ROBUX LAB — Roblox Studio scripting, building and design lessons.">
-  <title>ROBUX LAB — Creator Learning Hub</title><link rel="stylesheet" href="style.css">
+  <title>ROBUX LAB — Creator Learning Hub</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="upgrade.css">
 </head>
 <body>
   <header class="topbar"><div><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">TWO CREATOR STUDIOS · ONE LEARNING HUB</div></div><button class="settings-open" id="settings-open" type="button">⚙ SETTINGS</button></header>
@@ -12,6 +12,7 @@
     <button class="platform-tab" data-platform="mobi">STUDIO MOBI</button>
   </nav>
   <nav class="library-tabs" aria-label="Platform library"><button class="library-tab active" data-library="lessons">LESSONS</button><button class="library-tab" data-library="free">FREE MODELS</button><button class="library-tab" data-library="dictionary">DICTIONARIES</button></nav>
+  <nav class="feature-tabs" aria-label="Creator tools"><span class="feature-label">CREATOR TOOLS</span><button class="feature-tab" type="button" data-tool="dashboard">PROGRESS</button><button class="feature-tab" type="button" data-tool="quiz">QUIZ ARENA</button><button class="feature-tab" type="button" data-tool="challenge">DAILY CHALLENGE</button><button class="feature-tab" type="button" data-tool="codelab">CODE LAB</button></nav>
   <nav class="tabs" aria-label="Lesson library"><button class="tab active" data-screen="explore">LESSONS</button><button class="tab" data-screen="saved">SAVED <span id="saved-count">0</span></button></nav>
   <main class="wrap" id="main-view">
     <section class="hero"><div class="kicker" id="hero-kicker">ROBLOX STUDIO TRACK</div><h1 id="hero-title">MAKE YOUR<br><span>ROBLOX</span> IDEAS REAL.</h1><p id="hero-description">Learn Roblox Studio scripting, building, UI design and game systems with guided lessons.</p><div class="stats"><div><b id="lesson-count">44</b><small>LESSONS</small></div><div><b id="topic-count">4</b><small>TOPICS</small></div><div><b id="hero-saved">0</b><small>SAVED</small></div></div></section>
@@ -19,8 +20,10 @@
     <div class="filters" id="filters"></div>
     <div class="section-heading" id="list-heading">LEARN SOMETHING NEW</div>
     <section id="lesson-list" class="lesson-list"></section>
+    <section id="feature-view" class="feature-view hidden" aria-live="polite"></section>
     <p class="footnote">ROBUX LAB is an independent learning companion and is not affiliated with Roblox Corporation.</p>
   </main>
   <main class="wrap detail hidden" id="detail-view"></main>
   <script src="app.js"></script>
+  <script src="upgrade.js"></script>
 </body></html>

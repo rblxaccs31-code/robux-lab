@@ -1,20 +1,26 @@
-ROBUX LAB V10 — 50 MORE FREE MODELS FOR EACH PLATFORM
+# ROBUX LAB v11 — Creator Learning Hub
 
-FILES
-- index.html
-- style.css
-- app.js
+A mobile-friendly learning companion for Roblox Studio and Studio Mobi workflows. ROBUX LAB is independent and is not affiliated with Roblox Corporation.
 
-WHAT'S NEW
-- Adds 50 additional Free Models entries to Roblox Studio.
-- Adds 50 additional Free Models build recipes to Studio Mobi.
-- Each Roblox Studio entry includes a complete Luau model-generator script with a Copy Script button.
-- To use a Roblox script: in Roblox Studio, create a Script inside ServerScriptService, paste the full code, then press Play. The script builds an editable model in Workspace using built-in Parts.
-- Existing V9 lessons, dictionaries, themes, saved lessons and animations are preserved.
+## Files
+- `index.html` — app shell and navigation.
+- `style.css` — original app styling.
+- `app.js` — lessons, free models, dictionaries, themes and saved lessons.
+- `upgrade.css` — responsive styling for the v11 creator tools.
+- `upgrade.js` — progress dashboard, quiz arena, daily challenges and Luau Code Lab.
 
-IMPORTANT COMPATIBILITY NOTE
-Roblox Studio scripts are executable Luau examples and should be tested in a separate place before publishing.
-Studio Mobi's scripting language and API compatibility have not been verified. Its 50 new entries are copyable editor-neutral build recipes and step-by-step instructions, NOT guaranteed paste-and-play scripts. Use the app's available shape/group tools and adapt to the installed version.
+## New in v11
+- **Progress dashboard:** local XP, daily visit streak, quiz completion count, challenge history, badges and JSON export.
+- **Quiz Arena:** eight interactive Luau/Roblox fundamentals questions with explanations and one-time XP rewards.
+- **Daily Challenge:** five rotating build tasks with checkable progress and non-repeatable XP rewards. Challenge checkmarks are self-reported; the app does not inspect a Roblox project.
+- **Luau Code Lab:** four copyable Roblox Luau examples with the exact suggested script location and setup notes.
+- All progress is stored locally in the current browser/device. Clearing site data can reset it.
 
-CLOUDFLARE
-Upload index.html, style.css and app.js together as the website files, replacing the previous versions, then deploy.
+## Run locally
+Keep the five website files in the same folder and open `index.html` in a modern browser. No build tools or server are required. For deployment, upload `index.html`, `style.css`, `app.js`, `upgrade.css`, and `upgrade.js` together.
+
+## Compatibility and safety
+Roblox Luau snippets are educational examples. Test them in a separate Roblox place before publishing. Keep trusted game logic and reward validation on the server; never trust client-submitted prices, balances, or reward amounts. Studio Mobi examples in the existing library are workflow guidance unless the app explicitly documents compatible scripting support.
+
+## Privacy
+The v11 progress dashboard stores progress in browser `localStorage` only. It does not send quiz answers or progress to a remote service.
