@@ -7,3 +7,26 @@
 
 /* Settings and customizable appearance */
 .settings-open{background:#191920;border:1px solid #3a3a46;color:#f5f5f7;border-radius:9px;padding:10px 12px;font-size:10px;font-weight:900;letter-spacing:.7px;cursor:pointer}.settings-panel{padding:20px 0 40px}.settings-panel h2{font-size:27px;margin:8px 0}.settings-intro{color:var(--muted);font-size:13px;line-height:1.6}.settings-group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:14px 0}.settings-group h3{font-size:12px;letter-spacing:1px;margin:0 0 12px}.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.theme-choice{display:flex;align-items:center;gap:10px;text-align:left;padding:11px;background:#101016;border:1px solid #3a3a46;border-radius:10px;color:#fff;font-size:12px;font-weight:800;cursor:pointer}.theme-choice.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}.theme-swatch{width:27px;height:27px;border-radius:8px;border:1px solid #ffffff33;flex:none}.custom-color{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.custom-color input{width:48px;height:38px;border:0;background:transparent}.settings-note{font-size:11px;color:var(--muted);line-height:1.6}.settings-action{border:1px solid #555563;background:#20202a;color:white;border-radius:9px;padding:11px 14px;font-size:11px;font-weight:850;cursor:pointer}.settings-actions{display:flex;gap:9px;flex-wrap:wrap}
+
+
+/* Smooth sliding navigation and content transitions */
+.platform-tabs,.library-tabs,.tabs{position:relative}
+.platform-tab,.library-tab,.tab,.settings-open,.chip,.theme-choice,.settings-action{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+.platform-tab:hover,.library-tab:hover,.theme-choice:hover,.settings-action:hover{transform:translateY(-2px)}
+.tab{position:relative}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.tab.active::after{transform:scaleX(1)}
+.platform-tab.active,.library-tab.active{animation:tab-settle .28s ease both}
+#main-view.view-slide-left{animation:slide-view-left .32s cubic-bezier(.2,.75,.25,1) both}
+#main-view.view-slide-right{animation:slide-view-right .32s cubic-bezier(.2,.75,.25,1) both}
+#detail-view.view-slide-in{animation:slide-detail-in .28s ease both}
+.lesson-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;animation:card-enter .32s ease both}
+.lesson-card:hover{transform:translateY(-3px);border-color:var(--red);box-shadow:0 8px 22px #0002}
+.lesson-card:nth-child(2){animation-delay:.025s}.lesson-card:nth-child(3){animation-delay:.05s}.lesson-card:nth-child(4){animation-delay:.075s}.lesson-card:nth-child(5){animation-delay:.1s}.lesson-card:nth-child(6){animation-delay:.125s}
+.back{transition:transform .2s ease,color .2s ease}.back:hover{transform:translateX(-4px)}
+@keyframes slide-view-left{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slide-view-right{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slide-detail-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes card-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tab-settle{0%{transform:scale(.97)}65%{transform:scale(1.015)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
