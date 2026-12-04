@@ -1,23 +1,26 @@
-ROBUX LAB — V6 EXPLANATIONS + FREE MODELS
+ROBUX LAB — V9 DICTIONARIES + EXPANDED LESSONS
 
-Files for Cloudflare Pages:
+Cloudflare Pages files:
 - index.html
 - style.css
 - app.js
 
-Upload all three files together to your Cloudflare Pages project.
+V9 updates:
+- Added a DICTIONARIES sub-tab alongside LESSONS and FREE MODELS for both platform tracks.
+- Added beginner-friendly definitions, examples and usage locations for scripting terms, Roblox objects, events, logic, networking, safety and Studio tools.
+- Added a Studio Mobi compatibility entry reminding learners that Roblox Luau APIs are not automatically supported by a separate mobile editor.
+- Added new Roblox Studio lessons covering LocalScripts, UI buttons, debounce, tables, services, ModuleScripts and mobile optimization.
+- Added new Studio Mobi lessons covering game loops, scene organization, thumb-friendly UI, audio feedback and playtesting.
+- Added credits and attribution notes to LocalScript-related examples: LocalScript is an official Roblox script type; ROBUX LAB authored the included educational sample code. Roblox engine features and API names belong to Roblox.
+- Expanded card styling, dictionary cards, focus states and mobile tab scrolling. Existing themes, settings, saved lessons, free model library and sliding transitions are retained.
 
-V6 updates:
-- Each platform (Roblox Studio and Studio Mobi) has its own LESSONS and FREE MODELS sub-tab.
-- Free Models contains starter scripts/logic examples and model-building recipes.
-- Each free script has a description, setup steps, copy-code button, safety notes, and an automatic line-by-line explanation.
-- Lesson scripts also show a line-by-line explanation.
-- Search and category filters work inside each platform library.
+INSTALL:
+Upload index.html, style.css and app.js together to your Cloudflare Pages project, replacing the previous versions.
 
 IMPORTANT:
-- Roblox Studio scripts are intended for Roblox Studio and should be tested in a separate place.
-- Studio Mobi examples are explicitly marked as pseudocode/workflow guidance unless the installed editor documents compatible syntax. Do not assume Roblox Luau APIs work in Studio Mobi.
-- Model entries are build recipes made from basic shapes, not hosted .rbxm downloads or third-party asset links.
-- Review Toolbox models/scripts before using them. Never run unknown scripts or share passwords/API keys.
+- Roblox Studio code is for Roblox Studio and should be tested in a separate place.
+- Studio Mobi examples are workflow guidance or illustrative pseudocode unless the installed editor documents compatible syntax. Do not assume Roblox Luau APIs work in Studio Mobi.
+- Free model entries are learning examples and build recipes, not hosted .rbxm downloads.
+- Review third-party Toolbox assets and scripts before using them. Never run unknown scripts or share passwords/API keys.
 
 ROBUX LAB is an independent learning companion and is not affiliated with Roblox Corporation.
