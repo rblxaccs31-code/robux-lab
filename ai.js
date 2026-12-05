@@ -144,6 +144,7 @@ async function sendMessage() {
   const status = document.createElement('div'); status.className = 'typing-status'; status.textContent = 'Thinking…'; reply.body.insertBefore(status, reply.bubble);
   const cursor = document.createElement('span'); cursor.className = 'typing-cursor'; reply.bubble.append(cursor);
   let full = '';
+  let finishReason = '';
   try {
     const response = await fetch('/api/assistant', {
       method: 'POST', headers: {'Content-Type':'application/json'},
@@ -170,6 +171,7 @@ async function sendMessage() {
           if (!payload || payload === '[DONE]') continue;
           let packet; try { packet = JSON.parse(payload); } catch { continue; }
           if (packet.error) throw new Error(packet.error);
+          if (packet.finishReason) finishReason = packet.finishReason;
           if (packet.delta) {
             const followLatest = nearChatBottom();
             full += packet.delta;
@@ -180,9 +182,26 @@ async function sendMessage() {
         }
       }
     }
+    buffer += decoder.decode();
+    if (buffer.trim()) {
+      for (const line of buffer.split('\n')) {
+        if (!line.startsWith('data:')) continue;
+        const payload = line.slice(5).trim();
+        if (!payload || payload === '[DONE]') continue;
+        let packet; try { packet = JSON.parse(payload); } catch { continue; }
+        if (packet.error) throw new Error(packet.error);
+        if (packet.finishReason) finishReason = packet.finishReason;
+        if (packet.delta) full += packet.delta;
+      }
+    }
     if (!full.trim()) throw new Error('The AI returned an empty response. Please try again.');
     status.remove(); cursor.remove();
     renderAssistantMessage(reply.bubble, full);
+    if (finishReason === 'length') {
+      const note = document.createElement('p'); note.className = 'markdown-paragraph';
+      note.textContent = 'The AI reached its output limit before finishing. Send “Continue the script from where you stopped. Do not repeat earlier code.” to get the remaining part.';
+      reply.bubble.append(note);
+    }
     const copyAll = document.createElement('button'); copyAll.type = 'button'; copyAll.className = 'copy-answer'; copyAll.textContent = 'Copy response';
     copyAll.addEventListener('click', () => copyText(full, copyAll)); reply.head.append(copyAll);
   } catch (error) {

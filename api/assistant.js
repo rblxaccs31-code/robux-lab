@@ -4,7 +4,7 @@ const TASKS = {
   optimize: 'Optimize this Roblox Luau script for performance and maintainability. Explain each meaningful change and provide revised code.',
   explain: 'Explain this Roblox Luau code in beginner-friendly steps. Describe the important APIs and execution flow.',
   secure: 'Perform a defensive security review of this Roblox Luau code. Look for client/server trust problems, unsafe RemoteEvent or RemoteFunction handling, and exploitable validation gaps. Explain safe server-side fixes.',
-  generate: 'Create a complete, practical Roblox Luau solution for the user’s request. State whether each file should be a Script, LocalScript, or ModuleScript and where it belongs in Explorer.'
+  generate: 'Create a complete, practical Roblox Luau solution for the user’s request. State whether each file should be a Script, LocalScript, or ModuleScript and where it belongs in Explorer. Never replace required code with placeholders such as 'rest of code'. If the solution is large, split it into clearly labeled complete scripts and finish each script.'
 };
 const buckets = new Map();
 const WINDOW_MS = 60_000;
@@ -119,11 +119,11 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         model: 'openai/gpt-oss-120b',
         messages: [{ role: 'system', content: system }, { role: 'user', content: source }],
-        max_completion_tokens: 5000,
+        max_completion_tokens: 12000,
         reasoning_effort: effort,
         stream: wantsStream
       }),
-      signal: AbortSignal.timeout(55_000)
+      signal: AbortSignal.timeout(58_000)
     });
     if (!upstream.ok) {
       // Never log prompts, user code, authorization headers, or provider keys.
@@ -159,6 +159,8 @@ module.exports = async function handler(req, res) {
             try { packet = JSON.parse(payload); } catch { continue; }
             const delta = packet?.choices?.[0]?.delta?.content;
             if (typeof delta === 'string' && delta) res.write('data: ' + JSON.stringify({ delta }) + '\n\n');
+            const finishReason = packet?.choices?.[0]?.finish_reason;
+            if (finishReason) res.write('data: ' + JSON.stringify({ finishReason }) + '\n\n');
             if (packet?.error?.message) res.write('data: ' + JSON.stringify({ error: 'The AI provider interrupted the response. Please try again.' }) + '\n\n');
           }
         }
@@ -182,3 +184,5 @@ module.exports = async function handler(req, res) {
     return res.status(504).json({ error: 'The AI request timed out or could not connect. Please try again.' });
   }
 };
+
+module.exports.config = { maxDuration: 60 };
