@@ -74,6 +74,19 @@
       </form>
       <div id="my-requests" class="request-list"></div><div id="owner-review" class="request-list" hidden></div>
     </section>
+
+    <section class="payment-panel owner-tools" id="owner-tools" hidden aria-labelledby="owner-tools-title">
+      <div class="payment-head"><div><p class="eyebrow">OWNER ONLY · ACCOUNT MANAGEMENT</p><h2 id="owner-tools-title">Owner Plan Manager</h2><p>Switch your own plan or grant a free Pro / Ultra giveaway to a registered ROBUX LAB user.</p></div></div>
+      <form id="owner-plan-form">
+        <label for="owner-target-email">User account email</label><input id="owner-target-email" type="email" maxlength="254" autocomplete="off" placeholder="creator@example.com" required>
+        <label for="owner-target-plan">Plan to assign</label><select id="owner-target-plan"><option value="free">Free</option><option value="pro">Pro</option><option value="ultra">Ultra</option></select>
+        <label for="owner-grant-source">Reason</label><select id="owner-grant-source"><option value="giveaway">Giveaway / free gift</option><option value="owner_switch">Owner plan switch</option></select>
+        <label for="owner-duration">Access duration in days (leave blank for permanent)</label><input id="owner-duration" type="number" min="1" max="3650" step="1" placeholder="Permanent access">
+        <button class="plan-button primary" type="submit" id="owner-apply-plan">Apply plan</button>
+        <p id="owner-plan-message" class="payment-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="payment-instructions">Only the owner account can use these controls. The recipient must already have a ROBUX LAB account. Setting Free removes the paid grant. Expired grants automatically count as Free.</p>
+    </section>
     <section class="preview-status" aria-live="polite">
       <div class="status-icon">✓</div><div><strong id="status-title">Free plan selected</strong><p id="status-copy">You're viewing ROBUX LAB in test mode. No payment has been made.</p></div>
       <button id="reset-plan" type="button">Reset preview</button>
