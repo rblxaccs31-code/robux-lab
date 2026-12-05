@@ -39,6 +39,53 @@ async function copyText(value, button) {
   setTimeout(() => { button.textContent = original; }, 1400);
 }
 
+function appendInlineMarkdown(parent, source) {
+  const tokenPattern = /(\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|`[^`]+`)/g;
+  let cursor = 0, match;
+  while ((match = tokenPattern.exec(source))) {
+    if (match.index > cursor) parent.append(document.createTextNode(source.slice(cursor, match.index)));
+    const token = match[0];
+    let node;
+    if (token.startsWith('**')) { node = document.createElement('strong'); node.textContent = token.slice(2, -2); }
+    else if (token.startsWith('`')) { node = document.createElement('code'); node.className = 'inline-code'; node.textContent = token.slice(1, -1); }
+    else { node = document.createElement('em'); node.textContent = token.slice(1, -1); }
+    parent.append(node); cursor = tokenPattern.lastIndex;
+  }
+  if (cursor < source.length) parent.append(document.createTextNode(source.slice(cursor)));
+}
+
+function renderMarkdown(target, source) {
+  target.replaceChildren();
+  const lines = source.replace(/\r/g, '').split('\n');
+  let paragraph = [], list = null, listType = '';
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    const p = document.createElement('p'); p.className = 'markdown-paragraph';
+    appendInlineMarkdown(p, paragraph.join(' ')); target.append(p); paragraph = [];
+  };
+  const flushList = () => { if (list) target.append(list); list = null; listType = ''; };
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) { flushParagraph(); flushList(); continue; }
+    const heading = /^(#{1,4})\s+(.+)$/.exec(trimmed);
+    if (heading) {
+      flushParagraph(); flushList();
+      const h = document.createElement('h' + Math.min(heading[1].length + 1, 6));
+      h.className = 'markdown-heading'; appendInlineMarkdown(h, heading[2]); target.append(h); continue;
+    }
+    const bullet = /^(?:[-*•])\s+(.+)$/.exec(trimmed);
+    const numbered = /^\d+[.)]\s+(.+)$/.exec(trimmed);
+    if (bullet || numbered) {
+      flushParagraph();
+      const type = bullet ? 'ul' : 'ol';
+      if (!list || listType !== type) { flushList(); list = document.createElement(type); list.className = 'markdown-list'; listType = type; }
+      const li = document.createElement('li'); appendInlineMarkdown(li, (bullet || numbered)[1]); list.append(li); continue;
+    }
+    flushList(); paragraph.push(trimmed);
+  }
+  flushParagraph(); flushList();
+}
+
 function renderAssistantMessage(bubble, text) {
   bubble.replaceChildren();
   const pattern = /```([\w+#.-]*)\s*\n([\s\S]*?)```/g;
@@ -46,8 +93,8 @@ function renderAssistantMessage(bubble, text) {
   while ((match = pattern.exec(text))) {
     if (match.index > last) {
       const prose = document.createElement('div');
-      prose.className = 'answer-prose'; prose.textContent = text.slice(last, match.index).trim();
-      if (prose.textContent) bubble.append(prose);
+      prose.className = 'answer-prose'; renderMarkdown(prose, text.slice(last, match.index).trim());
+      if (prose.childNodes.length) bubble.append(prose);
     }
     const panel = document.createElement('section'); panel.className = 'code-panel';
     const bar = document.createElement('div'); bar.className = 'code-panel-bar';
@@ -61,7 +108,7 @@ function renderAssistantMessage(bubble, text) {
   }
   if (last < text.length) {
     const prose = document.createElement('div'); prose.className = 'answer-prose';
-    prose.textContent = text.slice(last).trim(); if (prose.textContent) bubble.append(prose);
+    renderMarkdown(prose, text.slice(last).trim()); if (prose.childNodes.length) bubble.append(prose);
   }
   if (!bubble.childNodes.length) bubble.textContent = text;
 }
