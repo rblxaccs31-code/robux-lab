@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="Compare ROBUX LAB Free, Pro, and Ultra plans.">
+  <title>Plans & Upgrades — ROBUX LAB</title>
+  <link rel="stylesheet" href="pricing.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="ROBUX LAB home">ROBUX <span>LAB</span></a>
+    <a class="back-link" href="index.html">← Back to learning hub</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">CREATOR MEMBERSHIPS</p>
+      <h1>Choose your <span>level up.</span></h1>
+      <p class="lede">Start free, then preview the plan that fits your Roblox creation journey.</p>
+      <div class="mode-pill"><i></i> TEST MODE · NO PAYMENTS ARE TAKEN</div>
+    </section>
+
+    <section class="currency-panel" aria-label="Currency settings">
+      <div><strong>Local pricing</strong><small id="currency-note">Using your browser's regional setting. You can change it.</small></div>
+      <label for="country-select">Country / region</label>
+      <select id="country-select">
+        <option value="PH">Philippines · PHP</option><option value="US">United States · USD</option>
+        <option value="GB">United Kingdom · GBP</option><option value="DE">Germany · EUR</option>
+        <option value="SG">Singapore · SGD</option><option value="AU">Australia · AUD</option>
+        <option value="CA">Canada · CAD</option><option value="IN">India · INR</option>
+        <option value="JP">Japan · JPY</option><option value="KR">South Korea · KRW</option>
+        <option value="MY">Malaysia · MYR</option><option value="ID">Indonesia · IDR</option>
+        <option value="TH">Thailand · THB</option><option value="NZ">New Zealand · NZD</option>
+        <option value="AE">United Arab Emirates · AED</option><option value="ZA">South Africa · ZAR</option>
+      </select>
+    </section>
+
+    <section class="plans" aria-label="Subscription plans">
+      <article class="plan-card" data-card="free">
+        <div class="plan-top"><span class="plan-icon">◌</span><span class="plan-label">START HERE</span></div>
+        <h2>Free</h2><p class="plan-copy">Learn the basics and build at your own pace.</p>
+        <div class="price"><strong id="price-free">₱0</strong><span>/ forever</span></div>
+        <ul><li>Core Roblox Studio lessons</li><li>Free models and dictionaries</li><li>Progress and practice tools</li><li>Community contact support</li></ul>
+        <button class="plan-button secondary" data-plan="free">Use Free</button>
+      </article>
+
+      <article class="plan-card featured" data-card="pro">
+        <div class="popular">MOST POPULAR</div>
+        <div class="plan-top"><span class="plan-icon">✦</span><span class="plan-label">FOR BUILDERS</span></div>
+        <h2>Pro</h2><p class="plan-copy">Get more help while you script and create.</p>
+        <div class="price"><strong id="price-pro">₱59</strong><span>/ month</span></div>
+        <ul><li>Everything in Free</li><li>Expanded AI script review allowance <em>planned</em></li><li>Advanced learning paths <em>planned</em></li><li>More saved project notes <em>planned</em></li></ul>
+        <button class="plan-button primary" data-plan="pro">Preview Pro</button>
+      </article>
+
+      <article class="plan-card" data-card="ultra">
+        <div class="plan-top"><span class="plan-icon">⬡</span><span class="plan-label">FOR POWER CREATORS</span></div>
+        <h2>Ultra</h2><p class="plan-copy">A bigger toolkit for ambitious game creators.</p>
+        <div class="price"><strong id="price-ultra">₱299</strong><span>/ month</span></div>
+        <ul><li>Everything in Pro</li><li>Higher AI review allowance <em>planned</em></li><li>Premium model and script library <em>planned</em></li><li>Priority feature previews <em>planned</em></li></ul>
+        <button class="plan-button secondary" data-plan="ultra">Preview Ultra</button>
+      </article>
+    </section>
+
+    <section class="preview-status" aria-live="polite">
+      <div class="status-icon">✓</div><div><strong id="status-title">Free plan selected</strong><p id="status-copy">You're viewing ROBUX LAB in test mode. No payment has been made.</p></div>
+      <button id="reset-plan" type="button">Reset preview</button>
+    </section>
+    <section class="fine-print">
+      <h3>About this preview</h3>
+      <p>These are proposed introductory local prices, not live exchange-rate conversions. Your country is suggested from your browser's language/region setting; you can change it above. ROBUX LAB does not use IP-based location tracking for this page.</p>
+      <p><strong>No real checkout is connected.</strong> Selecting Pro or Ultra only saves a demo choice in this browser. It does not charge you, create a paid subscription, or securely unlock paid features. GCash checkout and payment verification will be added after merchant eligibility and approval.</p>
+      <p>Subscriptions, renewal terms, cancellation, and final feature limits will be confirmed before paid plans launch.</p>
+    </section>
+    <footer>ROBUX LAB · INDEPENDENT ROBLOX LEARNING COMPANION · NOT AFFILIATED WITH ROBLOX</footer>
+  </main>
+  <script src="pricing.js"></script>
+</body>
+</html>
