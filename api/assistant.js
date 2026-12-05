@@ -22,7 +22,7 @@ module.exports = async function handler(req, res) {
   if (origin && host && new URL(origin).host !== host) return res.status(403).json({error:'Origin not allowed.'});
   const key = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
   if (rateLimited(key)) return res.status(429).json({error:'Too many requests. Please wait a minute and try again.'});
-  if (!process.env.AI_GATEWAY_API_KEY) return res.status(503).json({error:'ROBLOX AI is not connected yet. The site owner needs to add the AI_GATEWAY_API_KEY in Vercel project environment variables.'});
+  if (!process.env.GROQ_API_KEY) return res.status(503).json({error:'ROBLOX AI needs its free Groq API key. The site owner must add GROQ_API_KEY privately in Vercel project environment variables.'});
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { return res.status(400).json({error:'Invalid request.'}); } }
   const task = body?.task;
@@ -40,22 +40,23 @@ module.exports = async function handler(req, res) {
     TASKS[task]
   ].join('\n\n');
   try {
-    const upstream = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method:'POST',
-      headers:{'Authorization':'Bearer '+process.env.AI_GATEWAY_API_KEY,'Content-Type':'application/json'},
+      headers:{'Authorization':'Bearer '+process.env.GROQ_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify({
-        model:'openai/gpt-4o-mini',
+        model:'openai/gpt-oss-120b',
         messages:[{role:'system',content:system},{role:'user',content:source}],
-        temperature:0.25,
-        max_tokens:5000
+        max_completion_tokens:5000,
+        reasoning_effort:'medium'
       }),
       signal:AbortSignal.timeout(55000)
     });
     const result = await upstream.json().catch(()=>({}));
     if (!upstream.ok) {
-      console.error('AI Gateway error', upstream.status, result?.error?.message || 'Unknown error');
-      if (upstream.status === 403) return res.status(503).json({error:'Vercel AI Gateway requires billing setup. The owner must add a payment card in Vercel AI Gateway settings before AI requests can run.'});
-      return res.status(502).json({error:'The AI provider could not complete that request. Please try again shortly.'});
+      console.error('Groq API error', upstream.status, result?.error?.message || 'Unknown error');
+      if (upstream.status === 429) return res.status(429).json({error:'The free AI usage limit has been reached for now. Please wait a little and try again.'});
+      if (upstream.status === 401 || upstream.status === 403) return res.status(503).json({error:'The Groq API key was rejected. Please check the private GROQ_API_KEY setting in Vercel.'});
+      return res.status(502).json({error:'Groq could not complete that request. Please try again shortly.'});
     }
     const answer = result?.choices?.[0]?.message?.content;
     if (typeof answer !== 'string' || !answer.trim()) return res.status(502).json({error:'The AI returned an empty response. Please try again.'});
