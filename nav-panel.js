@@ -1,0 +1,17 @@
+(()=>{'use strict';
+const sidebar=document.getElementById('creator-sidebar');
+const mobileOpen=document.getElementById('nav-mobile-open');
+const scrim=document.getElementById('nav-scrim');
+const collapse=document.getElementById('sidebar-collapse');
+const closeMobile=()=>{sidebar.classList.remove('mobile-open');scrim.classList.remove('visible');mobileOpen?.setAttribute('aria-expanded','false')};
+mobileOpen?.addEventListener('click',()=>{const open=!sidebar.classList.contains('mobile-open');sidebar.classList.toggle('mobile-open',open);scrim.classList.toggle('visible',open);mobileOpen.setAttribute('aria-expanded',String(open))});
+scrim?.addEventListener('click',closeMobile);
+collapse?.addEventListener('click',()=>{sidebar.classList.toggle('is-collapsed');document.querySelectorAll('.nav-group').forEach(g=>g.classList.remove('is-open'));});
+document.querySelectorAll('.nav-group-trigger').forEach(btn=>btn.addEventListener('click',()=>{const group=btn.closest('.nav-group');const opening=!group.classList.contains('is-open');document.querySelectorAll('.nav-group').forEach(g=>{if(g!==group)g.classList.remove('is-open');g.querySelector('.nav-group-trigger')?.setAttribute('aria-expanded','false')});group.classList.toggle('is-open',opening);btn.setAttribute('aria-expanded',String(opening))}));
+function activateProxy(btn){const target=document.querySelector(btn.dataset.navTarget);if(!target)return;target.click();document.querySelectorAll('.side-link.is-active').forEach(x=>x.classList.remove('is-active'));document.querySelectorAll('.side-sub-link.is-current').forEach(x=>x.classList.remove('is-current'));if(btn.classList.contains('side-link'))btn.classList.add('is-active');else btn.classList.add('is-current');const navGroup=btn.closest('.nav-group');if(navGroup){const trigger=navGroup.querySelector('.nav-group-trigger');trigger?.classList.add('is-active');}else{document.querySelectorAll('.nav-group-trigger').forEach(x=>x.classList.remove('is-active'))}if(window.matchMedia('(max-width: 900px)').matches)closeMobile()}
+document.querySelectorAll('[data-nav-target]').forEach(btn=>btn.addEventListener('click',()=>activateProxy(btn)));
+document.getElementById('sidebar-settings')?.addEventListener('click',()=>{document.getElementById('settings-open')?.click();if(window.matchMedia('(max-width: 900px)').matches)closeMobile()});
+const saved=document.getElementById('saved-count'),navSaved=document.getElementById('nav-saved-count');if(saved&&navSaved){new MutationObserver(()=>navSaved.textContent=saved.textContent).observe(saved,{childList:true,characterData:true,subtree:true});navSaved.textContent=saved.textContent}
+const search=document.getElementById('nav-search');search?.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('.side-link,.side-sub-link').forEach(el=>{const match=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle('nav-panel-hidden',!match);if(!match)return;const group=el.closest('.nav-group');if(group){group.classList.add('is-open');group.querySelector('.nav-group-trigger')?.classList.remove('nav-panel-hidden')}});document.querySelectorAll('.nav-caption').forEach(cap=>{let next=cap.nextElementSibling,has=false;while(next&&!next.classList.contains('nav-caption')){if(!next.classList.contains('nav-panel-hidden'))has=true;next=next.nextElementSibling}cap.classList.toggle('nav-panel-hidden',!has)})});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobile()});
+})();

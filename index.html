@@ -21,14 +21,71 @@
   <link rel="stylesheet" href="upgrade.css">
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="messages.css">
+  <link rel="stylesheet" href="nav-panel.css">
 </head>
 <body>
   <header class="topbar">
-    <div><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">TWO CREATOR STUDIOS · ONE LEARNING HUB</div></div>
+    <button class="nav-mobile-open" id="nav-mobile-open" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <div class="top-brand"><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">TWO CREATOR STUDIOS · ONE LEARNING HUB</div></div>
     <a class="message-link" href="messages.html">CONTACT / INBOX ↗</a>
     <button class="settings-open" id="settings-open" type="button">⚙ SETTINGS</button>
     <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" title="Turn animations off">✦ <span>MOTION ON</span></button>
   </header>
+
+  <div class="nav-scrim" id="nav-scrim"></div>
+  <aside class="creator-sidebar" id="creator-sidebar" aria-label="Main navigation">
+    <div class="sidebar-heading">
+      <div class="sidebar-mark">R<span>.</span></div>
+      <div class="sidebar-heading-copy"><strong>CREATOR HUB</strong><small>YOUR WORKSPACE</small></div>
+      <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button>
+    </div>
+    <div class="sidebar-search"><span>⌕</span><input id="nav-search" type="search" placeholder="Find a tool..." aria-label="Find a navigation item"></div>
+
+    <div class="sidebar-scroll">
+      <div class="nav-caption">WORKSPACE</div>
+      <button class="side-link is-active" type="button" data-nav-target='[data-screen="explore"]'><span class="side-icon">⌂</span><span class="side-label">Home</span><span class="side-hint">⌘1</span></button>
+      <div class="nav-group">
+        <button class="side-link nav-group-trigger" type="button" aria-expanded="false"><span class="side-icon">▱</span><span class="side-label">Creator studio</span><span class="nav-chevron">⌄</span></button>
+        <div class="nav-submenu">
+          <button class="side-sub-link" type="button" data-nav-target='[data-platform="roblox"]'>Roblox Studio</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-platform="mobi"]'>Studio Mobi</button>
+        </div>
+      </div>
+
+      <div class="nav-caption">LEARN & BUILD</div>
+      <div class="nav-group">
+        <button class="side-link nav-group-trigger" type="button" aria-expanded="true"><span class="side-icon">▤</span><span class="side-label">Learning library</span><span class="nav-chevron">⌄</span></button>
+        <div class="nav-submenu">
+          <button class="side-sub-link is-current" type="button" data-nav-target='[data-library="lessons"]'>Lessons</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-library="free"]'>Free models</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-library="dictionary"]'>Dictionaries</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-screen="saved"]'>Saved lessons <span id="nav-saved-count">0</span></button>
+        </div>
+      </div>
+
+      <div class="nav-caption">CREATOR TOOLS</div>
+      <div class="nav-group">
+        <button class="side-link nav-group-trigger" type="button" aria-expanded="true"><span class="side-icon">◈</span><span class="side-label">Studio tools</span><span class="nav-chevron">⌄</span></button>
+        <div class="nav-submenu">
+          <button class="side-sub-link" type="button" data-nav-target='[data-tool="dashboard"]'>Progress dashboard</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-tool="quiz"]'>Quiz arena</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-tool="challenge"]'>Daily challenge</button>
+          <button class="side-sub-link" type="button" data-nav-target='[data-tool="codelab"]'>Code lab</button>
+          <a class="side-sub-link" href="ai.html">✦ ROBUX LAB AI</a>
+        </div>
+      </div>
+
+      <div class="nav-caption">COMMUNITY</div>
+      <a class="side-link" href="messages.html"><span class="side-icon">✉</span><span class="side-label">Contact & inbox</span></a>
+      <a class="side-link" href="messages.html#contact-form"><span class="side-icon">➤</span><span class="side-label">Send feedback</span></a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="side-link" id="sidebar-settings" type="button"><span class="side-icon">⚙</span><span class="side-label">Settings</span></button>
+      <div class="sidebar-profile"><div class="profile-avatar">RL</div><div class="profile-copy"><strong>ROBUX LAB</strong><small>Creator workspace</small></div><span class="profile-dot"></span></div>
+    </div>
+  </aside>
+
   <nav class="platform-tabs" aria-label="Choose creator platform">
     <button class="platform-tab active" data-platform="roblox">ROBLOX STUDIO</button>
     <button class="platform-tab" data-platform="mobi">STUDIO MOBI</button>
@@ -85,6 +142,7 @@
   <script src="app.js"></script>
   <script src="upgrade.js"></script>
   <script src="motion.js"></script>
-<script type="module" src="account-nav.js"></script>
+  <script src="nav-panel.js"></script>
+  <script type="module" src="account-nav.js"></script>
 </body>
 </html>
