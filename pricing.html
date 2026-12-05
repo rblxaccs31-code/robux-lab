@@ -63,6 +63,17 @@
       </article>
     </section>
 
+    <section class="payment-panel" id="payment-panel" hidden aria-labelledby="payment-title">
+      <div class="payment-head"><div><p class="eyebrow">MANUAL PAYMENT REQUEST</p><h2 id="payment-title">Request a plan upgrade</h2><p>Sign in, pay using the GCash details supplied privately by ROBUX LAB, then submit your transaction reference. Do not share your MPIN or OTP.</p></div><button type="button" id="close-payment" aria-label="Close payment form">×</button></div>
+      <p class="payment-instructions">For now, GCash payment details are shared privately by the ROBUX LAB owner. Contact the owner before sending money. Never send payment to an unverified number.</p>
+      <form id="payment-form">
+        <label for="payer-name">GCash sender name</label><input id="payer-name" name="payerName" maxlength="80" autocomplete="name" required>
+        <label for="reference-code">GCash transaction reference</label><input id="reference-code" name="referenceCode" maxlength="80" autocomplete="off" required>
+        <button class="plan-button primary" type="submit" id="submit-payment">Submit for review</button>
+        <p id="payment-message" class="payment-message" role="status" aria-live="polite"></p>
+      </form>
+      <div id="my-requests" class="request-list"></div><div id="owner-review" class="request-list" hidden></div>
+    </section>
     <section class="preview-status" aria-live="polite">
       <div class="status-icon">✓</div><div><strong id="status-title">Free plan selected</strong><p id="status-copy">You're viewing ROBUX LAB in test mode. No payment has been made.</p></div>
       <button id="reset-plan" type="button">Reset preview</button>
@@ -75,6 +86,6 @@
     </section>
     <footer>ROBUX LAB · INDEPENDENT ROBLOX LEARNING COMPANION · NOT AFFILIATED WITH ROBLOX</footer>
   </main>
-  <script src="pricing.js"></script>
+  <script type="module" src="pricing.js"></script>
 </body>
 </html>
