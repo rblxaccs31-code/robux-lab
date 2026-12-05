@@ -44,7 +44,7 @@ module.exports = async function handler(req, res) {
       method:'POST',
       headers:{'Authorization':'Bearer '+process.env.AI_GATEWAY_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify({
-        model:'openai/gpt-6.1-sol',
+        model:'openai/gpt-4o-mini',
         messages:[{role:'system',content:system},{role:'user',content:source}],
         temperature:0.25,
         max_tokens:5000
@@ -54,6 +54,7 @@ module.exports = async function handler(req, res) {
     const result = await upstream.json().catch(()=>({}));
     if (!upstream.ok) {
       console.error('AI Gateway error', upstream.status, result?.error?.message || 'Unknown error');
+      if (upstream.status === 403) return res.status(503).json({error:'Vercel AI Gateway requires billing setup. The owner must add a payment card in Vercel AI Gateway settings before AI requests can run.'});
       return res.status(502).json({error:'The AI provider could not complete that request. Please try again shortly.'});
     }
     const answer = result?.choices?.[0]?.message?.content;
