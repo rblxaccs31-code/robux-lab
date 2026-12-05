@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="Contact ROBUX LAB or sign in to the private creator inbox.">
+<title>Messages — ROBUX LAB</title>
+<link rel="stylesheet" href="messages.css">
+</head>
+<body class="msg-page">
+<header class="msg-top"><a class="msg-brand" href="index.html">ROBUX <span>LAB</span></a><a class="msg-back" href="index.html">← BACK TO LEARNING HUB</a></header>
+<main class="msg-wrap">
+<section class="msg-intro"><div class="msg-kicker">ROBUX LAB · COMMUNITY</div><h1>Let’s talk<span>.</span></h1><p>Send a question, suggestion or feedback. Your message goes directly to the ROBUX LAB owner.</p></section>
+<div class="msg-grid">
+<section class="msg-card">
+<div class="msg-kicker">PUBLIC CONTACT FORM</div><h2>Send a message</h2><p class="msg-muted">Please include enough detail so we can understand how to help.</p>
+<form id="contact-form">
+<label>Your name<input name="name" maxlength="80" required autocomplete="name" placeholder="Your name"></label>
+<label>Your email<input name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Subject<input name="subject" maxlength="120" required placeholder="What is this about?"></label>
+<label>Message<textarea name="message" minlength="5" maxlength="4000" rows="6" required placeholder="Write your message here..."></textarea></label>
+<label class="msg-trap" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+<button class="msg-primary" type="submit">SEND MESSAGE</button>
+<p id="contact-status" class="msg-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="msg-card msg-owner">
+<div class="msg-kicker">PRIVATE OWNER AREA</div><h2>Owner inbox</h2><p class="msg-muted">Sign in with the owner email to read messages. Only the designated owner account can access this inbox.</p>
+<div id="owner-auth">
+<form id="owner-form">
+<label>Owner email<input name="email" type="email" value="rblxaccs31@gmail.com" readonly></label>
+<label>Password<input name="password" type="password" minlength="12" required autocomplete="current-password" placeholder="At least 12 characters"></label>
+<div class="msg-auth-actions"><button class="msg-primary" type="submit">SIGN IN</button><button class="msg-secondary" id="owner-signup" type="button">CREATE OWNER ACCOUNT</button></div>
+<p id="owner-status" class="msg-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div id="inbox-area" hidden>
+<div class="msg-inbox-head"><span id="inbox-count">0 messages</span><button id="refresh-inbox" class="msg-secondary" type="button">REFRESH</button><button id="owner-signout" class="msg-secondary" type="button">SIGN OUT</button></div>
+<div id="inbox-list" class="msg-inbox-list"></div>
+<p id="inbox-status" class="msg-status" role="status" aria-live="polite"></p>
+</div>
+</section>
+</div>
+<p class="msg-foot">Messages are stored securely. Never share passwords or private account credentials in a contact message.</p>
+</main>
+<script type="module" src="messages.js"></script>
+</body></html>
