@@ -89,6 +89,8 @@ module.exports = async function handler(req, res) {
 
   const task = typeof body.task === 'string' ? body.task : '';
   const source = typeof body.code === 'string' ? body.code.trim() : '';
+  const effort = ['low', 'medium', 'high'].includes(body.effort) ? body.effort : 'medium';
+  const wantsStream = body.stream === true;
   if (!Object.prototype.hasOwnProperty.call(TASKS, task) || !source) {
     return res.status(400).json({ error: 'Choose an assistant task and provide code or a game idea.' });
   }
@@ -118,18 +120,58 @@ module.exports = async function handler(req, res) {
         model: 'openai/gpt-oss-120b',
         messages: [{ role: 'system', content: system }, { role: 'user', content: source }],
         max_completion_tokens: 5000,
-        reasoning_effort: 'medium'
+        reasoning_effort: effort,
+        stream: wantsStream
       }),
       signal: AbortSignal.timeout(55_000)
     });
-    const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       // Never log prompts, user code, authorization headers, or provider keys.
       console.error('Groq API request failed with status', upstream.status);
+      const providerError = await upstream.json().catch(() => ({}));
       if (upstream.status === 429) return res.status(429).json({ error: 'The free AI usage limit has been reached for now. Please wait a little and try again.' });
       if (upstream.status === 401 || upstream.status === 403) return res.status(503).json({ error: 'The AI service could not authenticate. Please contact the site owner.' });
-      return res.status(502).json({ error: 'The AI provider could not complete that request. Please try again shortly.' });
+      return res.status(502).json({ error: providerError?.error?.message || 'The AI provider could not complete that request. Please try again shortly.' });
     }
+
+    if (wantsStream) {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('Connection', 'keep-alive');
+      res.setHeader('X-Accel-Buffering', 'no');
+      const reader = upstream.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            const payload = trimmed.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            let packet;
+            try { packet = JSON.parse(payload); } catch { continue; }
+            const delta = packet?.choices?.[0]?.delta?.content;
+            if (typeof delta === 'string' && delta) res.write('data: ' + JSON.stringify({ delta }) + '\n\n');
+            if (packet?.error?.message) res.write('data: ' + JSON.stringify({ error: 'The AI provider interrupted the response. Please try again.' }) + '\n\n');
+          }
+        }
+        res.write('data: [DONE]\n\n');
+      } catch (streamError) {
+        if (!res.writableEnded) res.write('data: ' + JSON.stringify({ error: 'The response was interrupted. Please try again.' }) + '\n\n');
+      } finally {
+        if (!res.writableEnded) res.end();
+      }
+      return;
+    }
+
+    const result = await upstream.json().catch(() => ({}));
     const answer = result?.choices?.[0]?.message?.content;
     if (typeof answer !== 'string' || !answer.trim()) {
       return res.status(502).json({ error: 'The AI returned an empty response. Please try again.' });
