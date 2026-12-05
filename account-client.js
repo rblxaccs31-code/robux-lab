@@ -15,14 +15,15 @@ export async function ensureProfile(user){
  }
  if(error) throw error; return data;
 }
-export async function syncSavedLessons(user){
+export async function syncSavedLessons(user,{merge=true}={}){
  if(!user){const {data}=await supabase.auth.getUser();user=data.user;}
  if(!user)return null;
  const profile=await ensureProfile(user);
- const merged=[...new Set([...(Array.isArray(profile.saved_lessons)?profile.saved_lessons:[]),...localSaved()])].slice(0,500);
- const {data,error}=await supabase.from('learner_profiles').update({saved_lessons:merged,updated_at:new Date().toISOString()}).eq('user_id',user.id).select().single();
+ const local=localSaved(), cloud=Array.isArray(profile.saved_lessons)?profile.saved_lessons:[];
+ const saved=merge?[...new Set([...cloud,...local])].slice(0,500):[...new Set(local)].slice(0,500);
+ const {data,error}=await supabase.from('learner_profiles').update({saved_lessons:saved,updated_at:new Date().toISOString()}).eq('user_id',user.id).select().single();
  if(error)throw error;
- localStorage.setItem('robuxlab-saved',JSON.stringify(merged));
- window.dispatchEvent(new CustomEvent('robuxlab-saved-updated',{detail:{saved:merged}}));
+ localStorage.setItem('robuxlab-saved',JSON.stringify(saved));
+ window.dispatchEvent(new CustomEvent('robuxlab-saved-updated',{detail:{saved}}));
  return data;
 }
