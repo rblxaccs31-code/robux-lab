@@ -10,9 +10,11 @@
   "orientation": "portrait-primary",
   "background_color": "#09090d",
   "theme_color": "#09090d",
-  "icons": [{"src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}],
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
   "shortcuts": [
-    {"name": "ROBUX AI", "short_name": "AI", "url": "/ai.html", "icons": [{"src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}]},
-    {"name": "Learning Hub", "short_name": "Learn", "url": "/index.html", "icons": [{"src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+    { "name": "ROBUX AI", "short_name": "AI", "url": "/ai.html", "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Learning Hub", "short_name": "Learn", "url": "/index.html", "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
   ]
 }
