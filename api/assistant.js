@@ -7,28 +7,95 @@ const TASKS = {
   generate: 'Create a complete, practical Roblox Luau solution for the user’s request. State whether each file should be a Script, LocalScript, or ModuleScript and where it belongs in Explorer.'
 };
 const buckets = new Map();
+const WINDOW_MS = 60_000;
+const MAX_REQUESTS_PER_WINDOW = 12;
+const MAX_INPUT_CHARS = 24_000;
+const MAX_BODY_BYTES = 32_000;
+const ALLOWED_ORIGIN = 'https://robux-lab-five.vercel.app';
+
 function rateLimited(key) {
   const now = Date.now();
-  const recent = (buckets.get(key) || []).filter(t => now - t < 60000);
-  if (recent.length >= 12) return true;
-  recent.push(now); buckets.set(key, recent);
+  const recent = (buckets.get(key) || []).filter(t => now - t < WINDOW_MS);
+  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
+    buckets.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  buckets.set(key, recent);
+  if (buckets.size > 1000) {
+    for (const [ip, times] of buckets) {
+      if (!times.some(t => now - t < WINDOW_MS)) buckets.delete(ip);
+    }
+  }
   return false;
 }
+
 module.exports = async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') { res.setHeader('Allow','POST'); return res.status(405).json({error:'Method not allowed.'}); }
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Vary', 'Origin');
+
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'Method not allowed.' });
+  }
+
+  // This endpoint is only called by the official ROBUX LAB site.
   const origin = req.headers.origin;
-  const host = req.headers.host;
-  if (origin && host && new URL(origin).host !== host) return res.status(403).json({error:'Origin not allowed.'});
-  const key = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
-  if (rateLimited(key)) return res.status(429).json({error:'Too many requests. Please wait a minute and try again.'});
-  if (!process.env.GROQ_API_KEY) return res.status(503).json({error:'ROBLOX AI needs its free Groq API key. The site owner must add GROQ_API_KEY privately in Vercel project environment variables.'});
+  if (origin !== ALLOWED_ORIGIN) {
+    return res.status(403).json({ error: 'Request origin not allowed.' });
+  }
+
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (!contentType.startsWith('application/json')) {
+    return res.status(415).json({ error: 'Send this request as JSON.' });
+  }
+
+  const declaredLength = Number(req.headers['content-length'] || 0);
+  if (declaredLength > MAX_BODY_BYTES) {
+    return res.status(413).json({ error: 'Request is too large.' });
+  }
+
   let body = req.body;
-  if (typeof body === 'string') { try { body = JSON.parse(body); } catch { return res.status(400).json({error:'Invalid request.'}); } }
-  const task = body?.task;
-  const source = typeof body?.code === 'string' ? body.code.trim() : '';
-  if (!TASKS[task] || !source) return res.status(400).json({error:'Choose an assistant task and provide code or a game idea.'});
-  if (source.length > 24000) return res.status(413).json({error:'Please keep the input under 24,000 characters.'});
+  if (typeof body === 'string' || Buffer.isBuffer(body)) {
+    const raw = Buffer.isBuffer(body) ? body.toString('utf8') : body;
+    if (Buffer.byteLength(raw, 'utf8') > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: 'Request is too large.' });
+    }
+    try { body = JSON.parse(raw); }
+    catch { return res.status(400).json({ error: 'Invalid JSON request.' }); }
+  } else if (body && typeof body === 'object') {
+    if (Buffer.byteLength(JSON.stringify(body), 'utf8') > MAX_BODY_BYTES) {
+      return res.status(413).json({ error: 'Request is too large.' });
+    }
+  }
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return res.status(400).json({ error: 'Invalid request body.' });
+  }
+
+  // Vercel supplies these headers at the edge. The in-memory limiter is a
+  // best-effort per-instance guard; provider-side quotas remain important.
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown')
+    .split(',')[0].trim().slice(0, 80);
+  if (rateLimited(ip)) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: 'Too many requests. Please wait a minute and try again.' });
+  }
+
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(503).json({ error: 'The AI service is not configured yet. Please try again later.' });
+  }
+
+  const task = typeof body.task === 'string' ? body.task : '';
+  const source = typeof body.code === 'string' ? body.code.trim() : '';
+  if (!Object.prototype.hasOwnProperty.call(TASKS, task) || !source) {
+    return res.status(400).json({ error: 'Choose an assistant task and provide code or a game idea.' });
+  }
+  if (source.length > MAX_INPUT_CHARS) {
+    return res.status(413).json({ error: 'Please keep the input under 24,000 characters.' });
+  }
+
   const system = [
     'You are ROBLOX AI, the friendly senior Roblox Studio and Luau coding mentor inside ROBUX LAB.',
     'Focus on Roblox Luau, Roblox APIs, server/client architecture, replication, performance, and secure game development.',
@@ -39,30 +106,37 @@ module.exports = async function handler(req, res) {
     'Do not expose secrets or ask users to paste API keys, passwords, or private credentials.',
     TASKS[task]
   ].join('\n\n');
+
   try {
     const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method:'POST',
-      headers:{'Authorization':'Bearer '+process.env.GROQ_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'openai/gpt-oss-120b',
-        messages:[{role:'system',content:system},{role:'user',content:source}],
-        max_completion_tokens:5000,
-        reasoning_effort:'medium'
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + process.env.GROQ_API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'openai/gpt-oss-120b',
+        messages: [{ role: 'system', content: system }, { role: 'user', content: source }],
+        max_completion_tokens: 5000,
+        reasoning_effort: 'medium'
       }),
-      signal:AbortSignal.timeout(55000)
+      signal: AbortSignal.timeout(55_000)
     });
-    const result = await upstream.json().catch(()=>({}));
+    const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error('Groq API error', upstream.status, result?.error?.message || 'Unknown error');
-      if (upstream.status === 429) return res.status(429).json({error:'The free AI usage limit has been reached for now. Please wait a little and try again.'});
-      if (upstream.status === 401 || upstream.status === 403) return res.status(503).json({error:'The Groq API key was rejected. Please check the private GROQ_API_KEY setting in Vercel.'});
-      return res.status(502).json({error:'Groq could not complete that request. Please try again shortly.'});
+      // Never log prompts, user code, authorization headers, or provider keys.
+      console.error('Groq API request failed with status', upstream.status);
+      if (upstream.status === 429) return res.status(429).json({ error: 'The free AI usage limit has been reached for now. Please wait a little and try again.' });
+      if (upstream.status === 401 || upstream.status === 403) return res.status(503).json({ error: 'The AI service could not authenticate. Please contact the site owner.' });
+      return res.status(502).json({ error: 'The AI provider could not complete that request. Please try again shortly.' });
     }
     const answer = result?.choices?.[0]?.message?.content;
-    if (typeof answer !== 'string' || !answer.trim()) return res.status(502).json({error:'The AI returned an empty response. Please try again.'});
-    return res.status(200).json({answer:answer.trim()});
+    if (typeof answer !== 'string' || !answer.trim()) {
+      return res.status(502).json({ error: 'The AI returned an empty response. Please try again.' });
+    }
+    return res.status(200).json({ answer: answer.trim() });
   } catch (error) {
-    console.error('ROBLOX AI request failed', error?.message || error);
-    return res.status(504).json({error:'The AI request timed out or could not connect. Please try again.'});
+    console.error('ROBUX LAB AI request failed:', error?.name || 'UnknownError');
+    return res.status(504).json({ error: 'The AI request timed out or could not connect. Please try again.' });
   }
 };
