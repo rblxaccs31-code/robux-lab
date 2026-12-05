@@ -4,7 +4,7 @@ const TASKS = {
   optimize: 'Optimize this Roblox Luau script for performance and maintainability. Explain each meaningful change and provide revised code.',
   explain: 'Explain this Roblox Luau code in beginner-friendly steps. Describe the important APIs and execution flow.',
   secure: 'Perform a defensive security review of this Roblox Luau code. Look for client/server trust problems, unsafe RemoteEvent or RemoteFunction handling, and exploitable validation gaps. Explain safe server-side fixes.',
-  generate: 'Create a complete, practical Roblox Luau solution for the user’s request. State whether each file should be a Script, LocalScript, or ModuleScript and where it belongs in Explorer. Never replace required code with placeholders such as 'rest of code'. If the solution is large, split it into clearly labeled complete scripts and finish each script.'
+  generate: 'Create a complete, practical Roblox Luau solution for the user’s request. State whether each file should be a Script, LocalScript, or ModuleScript and where it belongs in Explorer. Do not use placeholder phrases for omitted code. If the solution is large, split it into clearly labeled complete scripts and finish each script.'
 };
 const buckets = new Map();
 const WINDOW_MS = 60_000;
