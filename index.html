@@ -2,28 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d"><meta name="description" content="ROBUX LAB — Roblox Studio scripting, building and design lessons.">
-  <title>ROBUX LAB — Creator Learning Hub</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="upgrade.css"><link rel="stylesheet" href="messages.css">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Learn Roblox Studio and Luau scripting, building, UI design, and game systems with ROBUX LAB lessons, free models, dictionaries, creator tools, and an AI coding mentor.">
+  <title>ROBUX LAB — Roblox Creator Learning Hub</title>
+  <link rel="canonical" href="https://robux-lab-five.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROBUX LAB — Roblox Creator Learning Hub">
+  <meta property="og:description" content="Learn Roblox Studio and Luau scripting, building, UI design, and game systems with lessons, free models, dictionaries, and an AI coding mentor.">
+  <meta property="og:url" content="https://robux-lab-five.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://robux-lab-five.vercel.app/#organization","name":"ROBUX LAB","url":"https://robux-lab-five.vercel.app/","description":"Independent learning companion for Roblox Studio creators. Not affiliated with Roblox Corporation."},
+    {"@type":"WebSite","@id":"https://robux-lab-five.vercel.app/#website","name":"ROBUX LAB","url":"https://robux-lab-five.vercel.app/","publisher":{"@id":"https://robux-lab-five.vercel.app/#organization"},"inLanguage":"en"}
+  ]}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="upgrade.css">
+  <link rel="stylesheet" href="messages.css">
 </head>
 <body>
-  <header class="topbar"><div><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">TWO CREATOR STUDIOS · ONE LEARNING HUB</div></div><a class="message-link" href="messages.html">CONTACT / INBOX ↗</a><button class="settings-open" id="settings-open" type="button">⚙ SETTINGS</button></header>
+  <header class="topbar">
+    <div><div class="brand">ROBUX <span>LAB</span></div><div class="tagline">TWO CREATOR STUDIOS · ONE LEARNING HUB</div></div>
+    <a class="message-link" href="messages.html">CONTACT / INBOX ↗</a>
+    <button class="settings-open" id="settings-open" type="button">⚙ SETTINGS</button>
+  </header>
   <nav class="platform-tabs" aria-label="Choose creator platform">
     <button class="platform-tab active" data-platform="roblox">ROBLOX STUDIO</button>
     <button class="platform-tab" data-platform="mobi">STUDIO MOBI</button>
   </nav>
-  <nav class="library-tabs" aria-label="Platform library"><button class="library-tab active" data-library="lessons">LESSONS</button><button class="library-tab" data-library="free">FREE MODELS</button><button class="library-tab" data-library="dictionary">DICTIONARIES</button></nav>
-  <nav class="feature-tabs" aria-label="Creator tools"><span class="feature-label">CREATOR TOOLS</span><button class="feature-tab" type="button" data-tool="dashboard">PROGRESS</button><button class="feature-tab" type="button" data-tool="quiz">QUIZ ARENA</button><button class="feature-tab" type="button" data-tool="challenge">DAILY CHALLENGE</button><button class="feature-tab" type="button" data-tool="codelab">CODE LAB</button><a class="feature-tab" href="ai.html" style="text-decoration:none;display:inline-flex;align-items:center">✦ AI ASSISTANT</a></nav>
-  <nav class="tabs" aria-label="Lesson library"><button class="tab active" data-screen="explore">LESSONS</button><button class="tab" data-screen="saved">SAVED <span id="saved-count">0</span></button></nav>
+  <nav class="library-tabs" aria-label="Platform library">
+    <button class="library-tab active" data-library="lessons">LESSONS</button>
+    <button class="library-tab" data-library="free">FREE MODELS</button>
+    <button class="library-tab" data-library="dictionary">DICTIONARIES</button>
+  </nav>
+  <nav class="feature-tabs" aria-label="Creator tools">
+    <span class="feature-label">CREATOR TOOLS</span>
+    <button class="feature-tab" type="button" data-tool="dashboard">PROGRESS</button>
+    <button class="feature-tab" type="button" data-tool="quiz">QUIZ ARENA</button>
+    <button class="feature-tab" type="button" data-tool="challenge">DAILY CHALLENGE</button>
+    <button class="feature-tab" type="button" data-tool="codelab">CODE LAB</button>
+    <a class="feature-tab" href="ai.html" style="text-decoration:none;display:inline-flex;align-items:center">✦ AI ASSISTANT</a>
+  </nav>
+  <nav class="tabs" aria-label="Lesson library">
+    <button class="tab active" data-screen="explore">LESSONS</button>
+    <button class="tab" data-screen="saved">SAVED <span id="saved-count">0</span></button>
+  </nav>
   <main class="wrap" id="main-view">
-    <section class="hero"><div class="kicker" id="hero-kicker">ROBLOX STUDIO TRACK</div><h1 id="hero-title">MAKE YOUR<br><span>ROBLOX</span> IDEAS REAL.</h1><p id="hero-description">Learn Roblox Studio scripting, building, UI design and game systems with guided lessons.</p><div class="stats"><div><b id="lesson-count">44</b><small>LESSONS</small></div><div><b id="topic-count">4</b><small>TOPICS</small></div><div><b id="hero-saved">0</b><small>SAVED</small></div></div></section>
+    <section class="hero">
+      <div class="kicker" id="hero-kicker">ROBLOX STUDIO TRACK</div>
+      <h1 id="hero-title">MAKE YOUR<br><span>ROBLOX</span> IDEAS REAL.</h1>
+      <p id="hero-description">Learn Roblox Studio scripting, building, UI design and game systems with guided lessons.</p>
+      <div class="stats">
+        <div><b id="lesson-count">44</b><small>LESSONS</small></div>
+        <div><b id="topic-count">4</b><small>TOPICS</small></div>
+        <div><b id="hero-saved">0</b><small>SAVED</small></div>
+      </div>
+    </section>
     <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search lessons, tools, scripting…"></label>
     <div class="filters" id="filters"></div>
     <div class="section-heading" id="list-heading">LEARN SOMETHING NEW</div>
     <section id="lesson-list" class="lesson-list"></section>
     <section id="feature-view" class="feature-view hidden" aria-live="polite"></section>
+    <section class="seo-overview" aria-labelledby="seo-overview-title">
+      <h2 id="seo-overview-title">Learn Roblox Studio with ROBUX LAB</h2>
+      <p>ROBUX LAB is an independent learning companion for people creating Roblox experiences. Explore learning material for Luau scripting, building, interface design, and game systems.</p>
+      <h3>Explore the creator learning hub</h3>
+      <ul>
+        <li><strong>Lessons:</strong> guided explanations for Roblox Studio scripting, building, UI design, and game development concepts.</li>
+        <li><strong>Free models:</strong> example Roblox assets and Luau scripts to study and adapt in your own projects.</li>
+        <li><strong>Dictionaries:</strong> plain-language explanations of scripting terms, code concepts, and Roblox Studio features.</li>
+        <li><strong>Creator tools:</strong> progress tracking, quizzes, daily challenges, and a code lab for practice.</li>
+        <li><strong>ROBUX LAB AI:</strong> an AI coding mentor for Luau script review, debugging, explanations, optimization suggestions, defensive security review, and code generation.</li>
+      </ul>
+      <p>Visit the <a href="ai.html">ROBUX LAB AI assistant</a> or the <a href="messages.html">contact page</a>. Always test generated code safely in Roblox Studio. ROBUX LAB is not affiliated with or endorsed by Roblox Corporation.</p>
+    </section>
     <p class="footnote">ROBUX LAB is an independent learning companion and is not affiliated with Roblox Corporation.</p>
   </main>
   <main class="wrap detail hidden" id="detail-view"></main>
   <script src="app.js"></script>
   <script src="upgrade.js"></script>
-</body></html>
+</body>
+</html>
