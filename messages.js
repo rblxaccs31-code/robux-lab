@@ -2,7 +2,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const SUPABASE_URL = "https://bjrvcnkjeplqwitznqpk.supabase.co";
 const SUPABASE_PUBLIC_KEY = "sb_publishable_mQ1Awgg3fdvdK832XFQPVw_Hr4rULYy";
-const OWNER_EMAIL = "rblxaccs31@gmail.com";
+const OWNER_EMAIL = "localscript.dev@gmail.com";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY, {
   auth: { flowType: "pkce", autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
 });
