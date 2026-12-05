@@ -254,10 +254,10 @@ code.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.
 clearInput.addEventListener('click', () => { if (!busy) code.value = ''; code.focus(); });
 newChat.addEventListener('click', () => {
   if (busy) return;
-  chatLog.innerHTML = `<div class="welcome-card"><div class="welcome-mark">✦</div><h2>What are we creating today?</h2><p>I'm your Roblox scripting partner. Share code or describe an idea and we'll work through it together.</p><div class="suggestions"><button type="button" class="suggestion" data-prompt="Review this Luau script and suggest improvements: ">⌘ Review my script</button><button type="button" class="suggestion" data-prompt="Help me debug this Roblox Luau error: ">⚡ Fix a bug</button><button type="button" class="suggestion" data-prompt="Explain this Roblox Luau code in beginner-friendly steps: ">◉ Explain code</button><button type="button" class="suggestion" data-prompt="Help me build a Roblox system with scripts and Explorer placement: ">✧ Build a system</button></div></div>`;
+  chatLog.innerHTML = `<div class="welcome-card"><div class="welcome-mark">✦</div><h2>What are we creating today?</h2><p>I'm your Roblox scripting partner. Share code or describe an idea and we'll work through it together.</p><div class="suggestions"><button type="button" class="suggestion" data-prompt="Review this Luau script and suggest improvements: ">⌘ Review my script</button><button type="button" class="suggestion" data-prompt="Help me debug this Roblox Luau error: ">⚡ Fix a bug</button><button type="button" class="suggestion" data-prompt="Explain this Roblox Luau code in beginner-friendly steps: ">◉ Explain code</button><button type="button" class="suggestion" data-prompt="Help me build a Roblox system with scripts and Explorer placement: ">✧ Build a system</button><button type="button" class="suggestion" data-mode="model" data-prompt="Create a Roblox Studio model of: ">⬡ Model Your Prompt</button></div></div>`;
   code.value = ''; code.focus();
 });
 chatLog.addEventListener('click', event => {
   const button = event.target.closest('[data-prompt]');
-  if (button && !busy) { code.value = button.dataset.prompt; code.focus(); }
+  if (button && !busy) { if (button.dataset.mode) task.value = button.dataset.mode; code.value = button.dataset.prompt; code.focus(); }
 });

@@ -38,7 +38,7 @@ begin
   if v_expiry is not null and v_expiry <= now() then v_plan := 'free'; end if;
   if v_plan not in ('pro','ultra') then v_plan := 'free'; end if;
 
-  if p_task not in ('review','debug','optimize','explain','secure','generate','architect') then
+  if p_task not in ('review','debug','optimize','explain','secure','generate','architect','model') then
     return jsonb_build_object('allowed',false,'reason','Unknown AI mode.','plan',v_plan,'used',0,'limit',0,'remaining',0);
   end if;
   if p_effort not in ('low','medium','high') then
