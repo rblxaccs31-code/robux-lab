@@ -1,0 +1,24 @@
+# ROBUX LAB
+
+> Independent learning companion for Roblox Studio creators. ROBUX LAB is not affiliated with Roblox Corporation.
+
+## Main website
+- https://robux-lab-five.vercel.app/
+
+## What the site offers
+- Roblox Studio and Luau learning lessons.
+- Free example models and scripts for learning and adapting.
+- Dictionaries explaining scripting terms and development concepts.
+- Creator practice tools: progress tracking, quizzes, daily challenges, and code lab.
+- ROBUX LAB AI, an AI coding mentor for Luau script review, debugging, explanation, optimization suggestions, defensive security review, and code generation.
+
+## Useful pages
+- Home and learning hub: https://robux-lab-five.vercel.app/
+- AI coding mentor: https://robux-lab-five.vercel.app/ai.html
+- Contact page: https://robux-lab-five.vercel.app/messages.html
+
+## Responsible use
+AI-generated code is not guaranteed to be correct or secure. Review and test code in a safe Roblox Studio experience. Do not submit passwords, API keys, or private credentials.
+
+## Brand and affiliation
+ROBUX LAB is an independent project and is not affiliated with, sponsored by, or endorsed by Roblox Corporation. Roblox and Roblox Studio are trademarks of their respective owners.
