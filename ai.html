@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="description" content="ROBLOX AI — your personal Luau script mentor inside ROBUX LAB.">
+<title>ROBLOX AI — ROBUX LAB</title><link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<header class="ai-top"><a class="brand" href="index.html">ROBUX <span>LAB</span></a><a class="back" href="index.html">← BACK TO LEARNING HUB</a></header>
+<main class="ai-wrap">
+<section class="intro"><div class="eyebrow">ROBUX LAB · CREATOR TOOLS</div><h1>ROBLOX <span>AI</span></h1><p>Your personal Luau coding mentor. Paste a script, ask a question, and learn how to make your Roblox code better.</p></section>
+<section class="workspace">
+<div class="workspace-head"><div><div class="eyebrow">SCRIPT ASSISTANT</div><h2>What are we building?</h2></div><span class="online">● READY</span></div>
+<label class="field-label" for="task">Choose what the AI should do</label>
+<select id="task">
+<option value="review">Review & improve my script</option><option value="debug">Find bugs and explain fixes</option><option value="optimize">Optimize performance</option><option value="explain">Explain my code line by line</option><option value="secure">Check for security issues</option><option value="generate">Generate a Luau script from my idea</option>
+</select>
+<label class="field-label" for="code">Your Luau script or game idea</label>
+<textarea id="code" spellcheck="false" placeholder="Paste your Roblox Luau code here...&#10;&#10;Or describe what you want to build, for example: Create a sprint system with stamina."></textarea>
+<div class="controls"><button id="clear" class="secondary" type="button">CLEAR</button><button id="analyze" class="primary" type="button">✦ ANALYZE WITH AI</button></div>
+<p class="hint">Tip: Include the script type (Script, LocalScript, or ModuleScript) and where it is placed in Explorer.</p>
+</section>
+<section class="result" id="result" aria-live="polite">
+<div class="result-head"><div><div class="eyebrow">AI RESPONSE</div><h2>Your coding mentor</h2></div><button id="copy" class="secondary" type="button" disabled>COPY</button></div>
+<div id="answer" class="answer"><p class="placeholder">Your review, fixes, and explanations will appear here.</p></div>
+</section>
+<section class="notice"><strong>Use AI responsibly.</strong> Always test generated code in a safe Roblox Studio place. The assistant suggests changes but does not execute scripts or guarantee that code is bug-free.</section>
+<footer>ROBUX LAB · INDEPENDENT ROBLOX LEARNING COMPANION</footer>
+</main>
+<script src="ai.js"></script>
+</body></html>
