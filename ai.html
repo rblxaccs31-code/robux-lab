@@ -15,17 +15,18 @@
 <section class="intro"><div class="ai-orb"><span>✦</span></div><div class="eyebrow">YOUR ROBLOX DEVELOPMENT PARTNER</div><h1>Meet <span>ROBUX AI</span></h1><p>A smarter Luau mentor. Ask questions, debug scripts, improve performance, and build your next Roblox idea.</p></section>
 <section class="chat-shell" aria-label="ROBUX AI chat">
 <div class="chat-top"><div class="assistant-id"><div class="avatar">✦</div><div><strong>ROBUX AI</strong><small><i></i> Ready to help with Luau</small></div></div><button id="new-chat" class="icon-btn" type="button" title="Clear chat">＋ <span>New chat</span></button></div>
+<div id="plan-status" role="status" style="margin:10px 16px;padding:10px 14px;border:1px solid rgba(130,120,255,.28);border-radius:12px;background:rgba(110,95,255,.08);color:#c9c3ff;font-size:12px;font-weight:800;letter-spacing:.06em">SIGN IN REQUIRED · Sign in to use ROBUX AI</div>
 <div id="chat-log" class="chat-log" aria-live="polite" aria-relevant="additions text">
 <div class="welcome-card"><div class="welcome-mark">✦</div><h2>What are we creating today?</h2><p>I'm your Roblox scripting partner. Share code or describe an idea and we'll work through it together.</p><div class="suggestions"><button type="button" class="suggestion" data-prompt="Review this Luau script and suggest improvements: ">⌘ Review my script</button><button type="button" class="suggestion" data-prompt="Help me debug this Roblox Luau error: ">⚡ Fix a bug</button><button type="button" class="suggestion" data-prompt="Explain this Roblox Luau code in beginner-friendly steps: ">◉ Explain code</button><button type="button" class="suggestion" data-prompt="Help me build a Roblox system with scripts and Explorer placement: ">✧ Build a system</button></div></div>
 </div>
 <div class="composer-wrap">
-<div class="composer-tools"><label for="task">MODE</label><select id="task"><option value="review">Review & improve</option><option value="debug">Debug code</option><option value="optimize">Optimize</option><option value="explain">Explain line by line</option><option value="secure">Security review</option><option value="generate">Generate Luau</option></select><span class="tool-divider"></span><label for="effort">THINKING</label><select id="effort" aria-label="AI thinking effort"><option value="low">Quick · Low</option><option value="medium" selected>Balanced · Medium</option><option value="high">Deep · High</option></select><span class="effort-hint" id="effort-hint">Balanced reasoning</span></div>
+<div class="composer-tools"><label for="task">MODE</label><select id="task"><option value="review">Review & improve</option><option value="debug">Debug code</option><option value="optimize">Optimize</option><option value="explain">Explain line by line</option><option value="secure">Security review</option><option value="generate">Generate Luau</option><option value="architect">Game Architect (Ultra)</option></select><span class="tool-divider"></span><label for="effort">THINKING</label><select id="effort" aria-label="AI thinking effort"><option value="low">Quick · Low</option><option value="medium" selected>Balanced · Medium</option><option value="high">Deep · High</option></select><span class="effort-hint" id="effort-hint">Balanced reasoning</span></div>
 <div class="composer"><textarea id="code" rows="3" spellcheck="false" placeholder="Message ROBUX AI… Paste Luau code or describe what you want to build." aria-label="Message ROBUX AI"></textarea><div class="composer-bottom"><span class="composer-tip">Luau only · Never share passwords or API keys</span><button id="analyze" class="send-btn" type="button" aria-label="Send message">↑</button></div></div>
 <div class="composer-foot"><button id="clear-input" type="button">Clear input</button><span>AI can make mistakes. Test code safely in Roblox Studio.</span></div>
 </div>
 </section>
 <footer>ROBUX LAB · INDEPENDENT ROBLOX LEARNING COMPANION</footer>
 </main>
-<script src="ai.js"></script><script type="module" src="account-nav.js"></script>
+<script type="module" src="ai.js"></script><script type="module" src="account-nav.js"></script>
 <script src="/pwa.js" defer></script>
 </body></html>

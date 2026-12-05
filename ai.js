@@ -1,3 +1,4 @@
+import { supabase } from './account-client.js';
 const task = document.getElementById('task');
 const effort = document.getElementById('effort');
 const code = document.getElementById('code');
@@ -6,10 +7,41 @@ const clearInput = document.getElementById('clear-input');
 const newChat = document.getElementById('new-chat');
 const chatLog = document.getElementById('chat-log');
 const effortHint = document.getElementById('effort-hint');
+const planStatus = document.getElementById('plan-status');
+let currentPlan = 'free';
 let busy = false;
-
 const effortLabels = {low:'Quick responses',medium:'Balanced reasoning',high:'Deeper analysis'};
-effort.addEventListener('change', () => effortHint.textContent = effortLabels[effort.value] || 'Balanced reasoning');
+
+function applyPlan(plan, used, limit) {
+  currentPlan = ['free','pro','ultra'].includes(plan) ? plan : 'free';
+  const remaining = Number.isFinite(limit) ? Math.max(0, limit - (used || 0)) : null;
+  if (planStatus) planStatus.textContent = currentPlan.toUpperCase() + ' PLAN · ' + (remaining === null ? ({free:'10',pro:'100',ultra:'500'}[currentPlan]) : remaining) + ' AI REQUESTS LEFT TODAY';
+  for (const option of task.options) {
+    const locked = currentPlan === 'free' ? !['review','debug','explain'].includes(option.value) : currentPlan === 'pro' && option.value === 'architect';
+    option.disabled = locked;
+    option.textContent = option.textContent.replace(/ \(Pro\)| \(Ultra\)/g, '') + (locked ? (option.value === 'architect' ? ' (Ultra)' : ' (Pro)') : '');
+  }
+  const high = [...effort.options].find(o => o.value === 'high');
+  if (high) high.disabled = currentPlan === 'free';
+  if (currentPlan === 'free' && effort.value === 'high') effort.value = 'medium';
+  effortHint.textContent = currentPlan === 'free' ? 'Deep thinking requires Pro' : effortLabels[effort.value] || 'Balanced reasoning';
+}
+
+async function loadPlanStatus() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) { applyPlan('free', 0, 10); if (planStatus) planStatus.textContent = 'SIGN IN REQUIRED · Sign in to use ROBUX AI'; return; }
+  let plan = 'free', used = 0;
+  const { data } = await supabase.from('user_subscriptions').select('plan,expires_at').eq('user_id', session.user.id).maybeSingle();
+  if (data && (!data.expires_at || new Date(data.expires_at).getTime() > Date.now())) plan = data.plan;
+  const today = new Date().toISOString().slice(0,10);
+  const usage = await supabase.from('ai_usage_daily').select('request_count').eq('user_id', session.user.id).eq('usage_date', today).maybeSingle();
+  used = usage.data?.request_count || 0;
+  applyPlan(plan, used, {free:10,pro:100,ultra:500}[plan] || 10);
+}
+loadPlanStatus();
+supabase.auth.onAuthStateChange(() => { loadPlanStatus(); });
+
+effort.addEventListener('change', () => effortHint.textContent = currentPlan === 'free' && effort.value === 'high' ? 'Deep thinking requires Pro' : (effortLabels[effort.value] || 'Balanced reasoning'));
 
 function nearChatBottom() {
   return chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 100;
@@ -146,8 +178,10 @@ async function sendMessage() {
   let full = '';
   let finishReason = '';
   try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) throw new Error('Please sign in to ROBUX LAB before using ROBUX AI.');
     const response = await fetch('/api/assistant', {
-      method: 'POST', headers: {'Content-Type':'application/json'},
+      method: 'POST', headers: {'Content-Type':'application/json','Authorization':'Bearer ' + session.access_token},
       body: JSON.stringify({task:selectedTask, code:prompt, effort:effort.value, stream:true})
     });
     if (!response.ok) {
@@ -171,6 +205,7 @@ async function sendMessage() {
           if (!payload || payload === '[DONE]') continue;
           let packet; try { packet = JSON.parse(payload); } catch { continue; }
           if (packet.error) throw new Error(packet.error);
+          if (packet.meta) applyPlan(packet.meta.plan, packet.meta.used, packet.meta.limit);
           if (packet.finishReason) finishReason = packet.finishReason;
           if (packet.delta) {
             const followLatest = nearChatBottom();
