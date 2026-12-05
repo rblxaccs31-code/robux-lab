@@ -11,20 +11,80 @@ let busy = false;
 const effortLabels = {low:'Quick responses',medium:'Balanced reasoning',high:'Deeper analysis'};
 effort.addEventListener('change', () => effortHint.textContent = effortLabels[effort.value] || 'Balanced reasoning');
 
+function nearChatBottom() {
+  return chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 100;
+}
+
+function scrollChatToBottom(force = false) {
+  if (!force && !nearChatBottom()) return;
+  requestAnimationFrame(() => { chatLog.scrollTop = chatLog.scrollHeight; });
+}
+
+async function copyText(value, button) {
+  const original = button.textContent;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = value; field.style.position = 'fixed'; field.style.opacity = '0';
+      document.body.append(field); field.select();
+      const copied = document.execCommand('copy'); field.remove();
+      if (!copied) throw new Error('Copy unavailable');
+    }
+    button.textContent = 'Copied!';
+  } catch {
+    button.textContent = 'Select & copy';
+  }
+  setTimeout(() => { button.textContent = original; }, 1400);
+}
+
+function renderAssistantMessage(bubble, text) {
+  bubble.replaceChildren();
+  const pattern = /```([\w+#.-]*)\s*\n([\s\S]*?)```/g;
+  let last = 0, match;
+  while ((match = pattern.exec(text))) {
+    if (match.index > last) {
+      const prose = document.createElement('div');
+      prose.className = 'answer-prose'; prose.textContent = text.slice(last, match.index).trim();
+      if (prose.textContent) bubble.append(prose);
+    }
+    const panel = document.createElement('section'); panel.className = 'code-panel';
+    const bar = document.createElement('div'); bar.className = 'code-panel-bar';
+    const language = document.createElement('span'); language.textContent = match[1] || 'Code';
+    const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'copy-code'; copy.textContent = 'Copy code';
+    const codeBlock = document.createElement('pre'); const codeText = document.createElement('code');
+    codeText.textContent = match[2].replace(/\n$/, ''); codeBlock.append(codeText);
+    copy.addEventListener('click', () => copyText(codeText.textContent, copy));
+    bar.append(language, copy); panel.append(bar, codeBlock); bubble.append(panel);
+    last = pattern.lastIndex;
+  }
+  if (last < text.length) {
+    const prose = document.createElement('div'); prose.className = 'answer-prose';
+    prose.textContent = text.slice(last).trim(); if (prose.textContent) bubble.append(prose);
+  }
+  if (!bubble.childNodes.length) bubble.textContent = text;
+}
+
 function addMessage(role, text='') {
   const welcome = chatLog.querySelector('.welcome-card');
   if (welcome) welcome.remove();
-  const row = document.createElement('article');
-  row.className = `message ${role}`;
+  const row = document.createElement('article'); row.className = `message ${role}`;
   const avatar = document.createElement('div'); avatar.className = 'message-avatar'; avatar.textContent = role === 'assistant' ? '✦' : 'You';
   const body = document.createElement('div'); body.className = 'message-body';
+  const head = document.createElement('div'); head.className = 'message-head';
   const label = document.createElement('div'); label.className = 'message-label'; label.textContent = role === 'assistant' ? 'ROBUX AI' : 'YOU';
+  head.append(label);
   const bubble = document.createElement('div'); bubble.className = 'bubble';
-  bubble.textContent = text;
-  body.append(label, bubble); row.append(avatar, body); chatLog.append(row); chatLog.scrollTop = chatLog.scrollHeight;
-  return {row, bubble, body};
+  if (role === 'assistant' && text) renderAssistantMessage(bubble, text); else bubble.textContent = text;
+  if (role === 'assistant' && text) {
+    const copyAll = document.createElement('button'); copyAll.type = 'button'; copyAll.className = 'copy-answer'; copyAll.textContent = 'Copy response';
+    copyAll.addEventListener('click', () => copyText(text, copyAll)); head.append(copyAll);
+  }
+  body.append(head, bubble); row.append(avatar, body); chatLog.append(row);
+  scrollChatToBottom(true);
+  return {row, bubble, body, head};
 }
-
 async function sendMessage() {
   const prompt = code.value.trim();
   if (busy || !prompt) { if (!prompt) code.focus(); return; }
@@ -64,16 +124,20 @@ async function sendMessage() {
           let packet; try { packet = JSON.parse(payload); } catch { continue; }
           if (packet.error) throw new Error(packet.error);
           if (packet.delta) {
+            const followLatest = nearChatBottom();
             full += packet.delta;
             reply.bubble.textContent = full;
             reply.bubble.append(cursor);
-            chatLog.scrollTop = chatLog.scrollHeight;
+            if (followLatest) scrollChatToBottom(true);
           }
         }
       }
     }
     if (!full.trim()) throw new Error('The AI returned an empty response. Please try again.');
     status.remove(); cursor.remove();
+    renderAssistantMessage(reply.bubble, full);
+    const copyAll = document.createElement('button'); copyAll.type = 'button'; copyAll.className = 'copy-answer'; copyAll.textContent = 'Copy response';
+    copyAll.addEventListener('click', () => copyText(full, copyAll)); reply.head.append(copyAll);
   } catch (error) {
     cursor.remove(); status.textContent = 'Something went wrong';
     reply.bubble.textContent = full ? `${full}
