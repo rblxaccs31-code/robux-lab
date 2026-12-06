@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 export const supabase = createClient(
   "https://bjrvcnkjeplqwitznqpk.supabase.co",
   "sb_publishable_mQ1Awgg3fdvdK832XFQPVw_Hr4rULYy",
