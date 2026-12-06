@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Publish APK release for in-app update checker
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: android-v${{ github.run_number }}
           name: ROBUX LAB Android v1.0.${{ github.run_number }}
