@@ -43,3 +43,14 @@
 .break-row code{color:color-mix(in srgb,var(--red) 58%,#fff)}
 .lesson-card:focus-visible,.library-tab:focus-visible,.platform-tab:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:520px){.library-tabs{gap:6px;padding-left:12px;padding-right:12px}.library-tab{padding:11px 12px;font-size:9px}.break-row{padding:10px}}
+
+/* Android status-bar safe area and compact mobile header */
+@media(max-width:600px){
+  .topbar{height:auto;min-height:112px;box-sizing:border-box;padding:calc(14px + max(24px,env(safe-area-inset-top,0px))) 14px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:20}
+  .top-brand{flex:1 1 120px;min-width:0}
+  .brand{font-size:21px;line-height:1.05}
+  .tagline{display:none}
+  .nav-mobile-open{flex:0 0 44px;min-width:44px;min-height:44px}
+  .message-link,.settings-open,.motion-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;white-space:nowrap}
+  .topbar a,.topbar button{touch-action:manipulation}
+}
