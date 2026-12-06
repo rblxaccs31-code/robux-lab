@@ -24,3 +24,10 @@ Roblox Luau snippets are educational examples. Test them in a separate Roblox pl
 
 ## Privacy
 The v11 progress dashboard stores progress in browser `localStorage` only. It does not send quiz answers or progress to a remote service.
+
+## Security and privacy
+
+- Read SECURITY.md for current controls and remaining dashboard checks.
+- The privacy notice is published at privacy.html.
+- For a fresh Supabase setup, run the base SQL files in their documented order, then run supabase-security-hardening.sql. This migration adds database-backed AI/contact rate limits and narrows client write permissions.
+- The Supabase JavaScript client is pinned to version 2.120.0; Dependabot checks Android Gradle and GitHub Actions dependencies weekly.
