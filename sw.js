@@ -1,4 +1,4 @@
-const CACHE = 'robux-lab-shell-v5';
+const CACHE = 'robux-lab-shell-v6';
 const CORE = ['/', '/index.html', '/ai.html', '/style.css', '/upgrade.css', '/motion.css', '/messages.css', '/nav-panel.css', '/creator-tools.css', '/ai.css', '/app.js', '/upgrade.js', '/motion.js', '/nav-panel.js', '/creator-tools.js', '/account-nav.js', '/ai.js', '/pwa.js', '/pricing.html', '/pricing.css', '/pricing.js', '/manifest.webmanifest', '/icons/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
