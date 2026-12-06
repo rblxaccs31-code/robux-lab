@@ -14,8 +14,11 @@ create table if not exists public.subscription_requests (
 );
 alter table public.subscription_requests enable row level security;
 revoke all on public.subscription_requests from anon;
-grant select, insert on public.subscription_requests to authenticated;
-grant update on public.subscription_requests to authenticated;
+grant select on public.subscription_requests to authenticated;
+revoke insert on public.subscription_requests from authenticated;
+grant insert (user_id, plan, amount_php, payment_method, payer_name, reference_code) on public.subscription_requests to authenticated;
+revoke update on public.subscription_requests from authenticated;
+grant update (status, reviewed_at) on public.subscription_requests to authenticated;
 drop policy if exists "Users can submit their own payment requests" on public.subscription_requests;
 create policy "Users can submit their own payment requests" on public.subscription_requests for insert to authenticated with check (auth.uid() = user_id and status = 'pending');
 drop policy if exists "Users can view their own payment requests" on public.subscription_requests;
