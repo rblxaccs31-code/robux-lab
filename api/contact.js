@@ -62,7 +62,7 @@ module.exports = async function handler(req, res) {
   try {
     const upstream = await fetch(SUPABASE_URL + "/rest/v1/contact_messages", {
       method: "POST",
-      headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: "Bearer " + SUPABASE_PUBLIC_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { apikey: SUPABASE_PUBLIC_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(10000)
     });
