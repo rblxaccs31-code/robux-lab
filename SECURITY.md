@@ -35,7 +35,7 @@
 - Check Vercel environment-variable names and deployment settings in the dashboard; never copy secret values into the repository.
 - Review custom-domain DNS and remove stale records to prevent subdomain takeover. This cannot be verified from repository files.
 - Review provider retention/processing terms for Groq, Supabase, Vercel, jsDelivr, and GitHub.
-- Before a production release, review GitHub Dependabot and secret-scanning alerts. Secret scanning was unavailable while this repository was private; enable it when repository visibility is changed to public. If a real secret was ever committed, revoke/rotate it first; deleting it from the latest commit is not enough.
+- GitHub secret scanning and push protection are enabled on this public repository; no secret-scanning alerts were returned in this audit. Dependabot security updates and vulnerability alerts are enabled; no open Dependabot alerts were returned. The 30-commit history diff scan found no known credential patterns.
 
 The in-memory IP throttles are best-effort per serverless instance. The database-backed AI and contact limits provide cross-instance enforcement for authenticated AI users and contact-email addresses respectively.
 
@@ -44,3 +44,7 @@ The in-memory IP throttles are best-effort per serverless instance. The database
 - CAPTCHA is not enabled because no CAPTCHA site key/secret has been configured. Supabase breached-password checking is unavailable on the current project plan. Do not claim either control is active.
 - The AI system prompt now includes a crisis-safe response for self-harm disclosures and refuses methods or encouragement.
 - There are no customer testimonials or ratings presented as genuine on the current site; there is no free trial or automatic recurring billing. Cancellation of manually granted access can be requested through the contact form.
+
+- Supabase Storage currently has zero buckets and zero stored objects; the site has no user file-upload feature.
+- Vercel production environment variables GROQ_API_KEY and AI_GATEWAY_API_KEY are marked Sensitive and reported no security issues. Their values were not retrieved or printed during this audit.
+- The production Vercel deployment was READY; the privacy and terms pages returned HTTP 200, the contact API rejected GET with HTTP 405 as expected, and no production runtime error logs were found in the last 15 minutes.
