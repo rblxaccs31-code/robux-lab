@@ -53,7 +53,8 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Please check your name, email, subject, and message." });
   }
 
-  const ip = String(req.headers["x-real-ip"] || "unknown").slice(0, 80);
+  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",").map((part) => part.trim()).filter(Boolean);
+  const ip = String(req.headers["x-real-ip"] || forwarded[forwarded.length - 1] || "unknown").slice(0, 80);
   if (limited(ip)) {
     res.setHeader("Retry-After", "600");
     return res.status(429).json({ error: "Too many messages. Please wait before trying again." });
@@ -61,7 +62,7 @@ module.exports = async function handler(req, res) {
   try {
     const upstream = await fetch(SUPABASE_URL + "/rest/v1/contact_messages", {
       method: "POST",
-      headers: { apikey: SUPABASE_PUBLIC_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: "Bearer " + SUPABASE_PUBLIC_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(10000)
     });
