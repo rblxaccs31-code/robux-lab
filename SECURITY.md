@@ -38,3 +38,9 @@
 - Before a production release, review GitHub Dependabot and secret-scanning alerts. Secret scanning was unavailable while this repository was private; enable it when repository visibility is changed to public. If a real secret was ever committed, revoke/rotate it first; deleting it from the latest commit is not enough.
 
 The in-memory IP throttles are best-effort per serverless instance. The database-backed AI and contact limits provide cross-instance enforcement for authenticated AI users and contact-email addresses respectively.
+
+- Supabase Auth email confirmation is required, unverified email sign-ins are disabled, the password minimum is 12 characters, password-reset OTP expiry is 30 minutes, refresh-token rotation is enabled, and verification attempts are limited to 10 per minute.
+- The current static browser app uses Supabase's browser-managed session storage; it does not use HttpOnly cookies. Refresh-token rotation reduces replay risk, but moving to HttpOnly cookie sessions would require a server-side auth architecture.
+- CAPTCHA is not enabled because no CAPTCHA site key/secret has been configured. Supabase breached-password checking is unavailable on the current project plan. Do not claim either control is active.
+- The AI system prompt now includes a crisis-safe response for self-harm disclosures and refuses methods or encouragement.
+- There are no customer testimonials or ratings presented as genuine on the current site; there is no free trial or automatic recurring billing. Cancellation of manually granted access can be requested through the contact form.
