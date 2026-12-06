@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
 const SUPABASE_URL = "https://bjrvcnkjeplqwitznqpk.supabase.co";
 const SUPABASE_PUBLIC_KEY = "sb_publishable_mQ1Awgg3fdvdK832XFQPVw_Hr4rULYy";
@@ -41,8 +41,9 @@ contactForm.addEventListener("submit", async (event) => {
   button.disabled = true;
   status(contactStatus, "Sending...");
   try {
-    const { error } = await supabase.from("contact_messages").insert(payload);
-    if (error) throw error;
+    const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, company: String(f.get("company") || "") }) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Contact submission failed.");
     contactForm.reset();
     status(contactStatus, "Message sent successfully. Thank you for contacting ROBUX LAB!");
   } catch {
@@ -65,7 +66,7 @@ $("owner-signup").addEventListener("click", async () => {
   const password = String(new FormData(ownerForm).get("password") || "");
   if (password.length < 12) { status(ownerStatus, "Create a password with at least 12 characters first.", true); return; }
   setBusy(ownerForm, true); status(ownerStatus, "Creating the owner account...");
-  const { data, error } = await supabase.auth.signUp({ email: OWNER_EMAIL, password, options: { emailRedirectTo: window.location.origin + "/messages.html" } });
+  const { data, error } = await supabase.auth.signUp({ email: OWNER_EMAIL, password, options: { emailRedirectTo: "https://robux-lab-five.vercel.app/messages.html" } });
   setBusy(ownerForm, false);
   if (error) { status(ownerStatus, "Account creation failed. If the account already exists, sign in instead.", true); return; }
   if (data.session && data.user) await verifyOwner(data.user);
