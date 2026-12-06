@@ -1,3 +1,4 @@
+-- After this base AI entitlements setup, also apply supabase-security-hardening.sql for the database-backed per-minute request limit.
 -- ROBUX LAB Pro / Ultra feature entitlements and persistent AI quotas. Run in Supabase SQL Editor.
 create table if not exists public.ai_usage_daily (
   user_id uuid not null references auth.users(id) on delete cascade,
