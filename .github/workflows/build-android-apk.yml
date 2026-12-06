@@ -35,7 +35,7 @@ jobs:
         run: gradle --no-daemon -PversionCode=${{ github.run_number }} -PversionName=1.0.${{ github.run_number }} :app:assembleDebug
         working-directory: android
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: robux-lab-android-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
